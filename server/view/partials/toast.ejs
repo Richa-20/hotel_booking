@@ -1,0 +1,21 @@
+
+  
+<script>
+  toastr.options = {
+    "closeButton": true,
+    "progressBar": true,
+    "positionClass": "toast-top-right",
+    "preventDuplicates": true,
+    "timeOut": "4000"
+  };
+
+  <% if (success) { %>
+    toastr.success(" <%- success %>");
+  <% } %>
+
+  <% if (error) { %>
+    toastr.error(" <%- error %>");
+  <% } %>
+</script>
+
+

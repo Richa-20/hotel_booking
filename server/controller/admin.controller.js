@@ -1,11 +1,11 @@
-import bcrypt from 'bcryptjs';
-import adminModel from '../models/adminModel.js';
-import { setUser } from '../utils/jwt.js';
+import bcrypt from 'bcrypt';
+import adminModel from '../model/adminModel.js';
+import { setUser, getUser } from "../config/generateToken.js";
 
 const adminController = {
 
   // Render Login Page
-  renderLoginPage: (req, res) => res.render('login'),
+  renderLoginPage: (req, res) => res.render('login', { layout: false }),
 
   // Admin Login
   loginAdmin: async (req, res) => {
@@ -16,7 +16,7 @@ const adminController = {
         req.session.error = 'Please fill all fields!';
         return res.redirect('/admin/login');
       }
-
+  
       const admin = await adminModel.findOne({ email });
       if (!admin) {
         req.session.error = 'Invalid email or password!';
@@ -30,15 +30,15 @@ const adminController = {
       }
 
       const token = setUser({ _id: admin._id });
-      res.cookie('real_estate_admin', token, {
+      res.cookie('hotel_booking_admin', token, {
         httpOnly: true,
         maxAge: 24 * 60 * 60 * 1000, // 1 day
         sameSite: 'strict',
-        secure: true
+        // secure: true
       });
 
       req.session.success = 'Login successful';
-      return res.redirect('/admin/dashboard');
+      return res.redirect('/admin');
 
     } catch (error) {
       console.error('loginAdmin error:', error);
@@ -49,7 +49,7 @@ const adminController = {
   // Admin Logout
   logoutAdmin: async (req, res) => {
     try {
-      res.clearCookie('real_estate_admin');
+      res.clearCookie('hotel_booking_admin');
       req.session.destroy();
       return res.redirect('/admin/login');
     } catch (error) {
@@ -128,7 +128,7 @@ const adminController = {
   },
 
   // Delete Admin
-  deleteAdminUser: async (req, res) => {
+  deleteAdminUser: async (req, res, next) => {
     try {
       const admin = await adminModel.findByIdAndDelete(req.params.id);
       if (!admin) return res.status(404).json({ success: false, message: 'Admin not found!' });
@@ -136,6 +136,7 @@ const adminController = {
       res.status(200).json({ success: true, message: 'Admin deleted successfully!' });
     } catch (error) {
       console.error('deleteAdminUser error:', error);
+      // next(error);
       res.status(500).json({ success: false, message: 'Server Error' });
     }
   },

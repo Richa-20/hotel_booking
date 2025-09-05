@@ -1,0 +1,125 @@
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="offset-md-3 col-md-6">
+        <div class="card card-primary">
+
+          <div class="card-header">
+            <h3 class="card-title">Update Room</h3>
+          </div>
+
+          <div class="card-body">
+            <form action="/admin/rooms/edit/<%= room._id %>" method="POST" enctype="multipart/form-data">
+
+              <!-- Room Number -->
+              <div class="form-group">
+                <label for="roomNum">Room Number</label>
+                <input type="text" id="roomNum" name="roomNum" class="form-control" value="<%= room.roomNum %>" required>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="form-control" rows="3" required><%= room.description %></textarea>
+              </div>
+
+              <!-- Bed Type -->
+              <div class="form-group">
+                <label for="bedType">Bed Type</label>
+                <select name="bedType" id="bedType" class="form-control" required>
+                  <% const bedTypes = ["Single Bed","Twin Bed","Double Bed","Queen Bed","King Bed","Super King Bed","Bunk Bed","Sofa Bed","Rollaway Bed","Murphy Bed"]; %>
+                  <% bedTypes.forEach(type => { %>
+                    <option value="<%= type %>" <%= room.bedType === type ? "selected" : "" %> ><%= type %></option>
+                  <% }) %>
+                </select>
+              </div>
+
+              <!-- Category -->
+              <div class="form-group">
+                <label for="categoryId">Category</label>
+                <select name="categoryId" id="categoryId" class="form-control" required>
+                  <% categories.forEach(cat => { %>
+                    <option value="<%= cat._id %>" <%= room.categoryId.toString() === cat._id.toString() ? "selected" : "" %> ><%= cat.name %></option>
+                  <% }) %>
+                </select>
+              </div>
+
+              <!-- Facilities -->
+              <div class="form-group">
+                <label for="facilityId">Facilities</label>
+                <select name="facilityId" id="facilityId" class="form-control select2" multiple required>
+                  <% facilities.forEach(facility => { %>
+                    <option value="<%= facility._id %>" <%= room.facilityId.includes(facility._id) ? "selected" : "" %> >
+                      <i class="<%= facility.icon %>"></i> <%= facility.name %>
+                    </option>
+                  <% }) %>
+                </select>
+                <small class="text-muted">Hold Ctrl to select multiple facilities</small>
+              </div>
+
+              <!-- Max Adults -->
+              <div class="form-group">
+                <label for="maxAdults">Max Adults</label>
+                <input type="number" id="maxAdults" name="maxAdults" class="form-control" value="<%= room.maxAdults %>" required>
+              </div>
+
+              <!-- Max Children -->
+              <div class="form-group">
+                <label for="maxChild">Max Children</label>
+                <input type="number" id="maxChild" name="maxChild" class="form-control" value="<%= room.maxChild %>" required>
+              </div>
+
+              <!-- Floor Number -->
+              <div class="form-group">
+                <label for="floorNum">Floor Number</label>
+                <input type="number" id="floorNum" name="floorNum" class="form-control" value="<%= room.floorNum %>" required>
+              </div>
+
+              <!-- Price -->
+              <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" name="price" class="form-control" value="<%= room.price %>" required>
+              </div>
+
+              <!-- Discount -->
+              <div class="form-group">
+                <label for="discount">Discount (%)</label>
+                <input type="number" id="discount" name="discount" class="form-control" value="<%= room.discount %>" required>
+              </div>
+
+              <!-- Image -->
+              <div class="form-group">
+                <label for="image">Room Image</label>
+                <% if(room.image) { %>
+                  <div class="mb-2">
+                    <img src="/uploads/roomImage/<%= room.image %>" alt="Room Image" style="max-width:150px;">
+                  </div>
+                  <small class="text-muted">Upload a new image to replace</small>
+                <% } %>
+                <input type="file" id="image" name="image" class="form-control">
+              </div>
+
+              <!-- Status -->
+              <div class="form-group">
+                <label for="status">Status</label>
+                <select name="status" id="status" class="form-control" required>
+                  <option value="Publish" <%= room.status === true ? "selected" : "" %>>Publish</option>
+                  <option value="Draft" <%= room.status === false ? "selected" : "" %>>Draft</option>
+                </select>
+              </div>
+
+              <!-- Submit -->
+              <div class="form-group text-center">
+                <button type="submit" class="btn btn-success btn-lg">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Update Room
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

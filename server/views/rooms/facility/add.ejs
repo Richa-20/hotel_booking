@@ -1,0 +1,89 @@
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-md-6">
+                <h1 class="mb-2">Add Facility</h1>
+                <ol class="breadcrumb float-sm-left">
+                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/admin/room-facilities">facility</a>
+                    </li>
+                    <li class="breadcrumb-item active">ADD Facility</li>
+                </ol>
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-primary">
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <h3 class="card-title"> Add Facility</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Card Header End -->
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <!-- <form id="" action="/admin/room-categories" method="post">                                    
+                                    <div class="form-group">
+                                        <label for="inputTitle">Name</label>
+                                        <input type="text" id="inputTitle" class="form-control" placeholder="Enter name"
+                                            name="name" autocomplete="off" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="d-flex gap-3 justify-content-center">
+                                            <button type="submit" id="submitbtn" class="btn btn-success btn-xs">
+                                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                                Submit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form> -->
+
+                                <form action="/admin/room-facilities" method="post">
+                                    
+                                    <div class="form-group">
+                                        <label for="inputTitle">Name</label>
+                                        <input type="text" id="inputTitle" class="form-control" placeholder="Enter name"
+                                            name="name" autocomplete="off" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="icon">icon</label>
+                                        <input type="text" class="form-control iconpicker" name="icon">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="d-flex gap-3 justify-content-center">
+                                            <button type="submit" id="submitbtn" class="btn btn-success btn-xs">
+                                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                                Submit
+                                            </button>
+                                            <!-- <button type="reset" id="reset"
+                                                        class="btn btn-dark btn-xs">
+                                                        <i class="fa-solid fa-rotate-left"></i>
+                                                        Reset
+                                                    </button> -->
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

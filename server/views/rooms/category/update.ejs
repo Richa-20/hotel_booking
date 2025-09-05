@@ -1,0 +1,66 @@
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-md-6">
+                <h1 class="mb-2">Update room category</h1>
+                <ol class="breadcrumb float-sm-left">
+                    <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/admin/room-categories">categories</a>
+                    </li>
+                    <li class="breadcrumb-item active">Update room category</li>
+                </ol>
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-primary">
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <h3 class="card-title">Update</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Card Header End -->
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <form id="updateFormData" action="/admin/room-categories/edit/<%= category._id %>"
+                                    method="post">
+                                    
+                                    <div class="form-group">
+                                        <label for="inputTitle">Name</label>
+                                        <input type="text" id="inputTitle" class="form-control"
+                                            placeholder="Enter Title" name="name" autocomplete="off"
+                                            value="<%= category.name %>" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <div class="d-flex gap-3 justify-content-center">
+                                            <button type="submit" id="submitbtn" class="btn btn-success btn-xs">
+                                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                                Submit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

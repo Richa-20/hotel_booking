@@ -59,8 +59,9 @@ const columnsOptions = { // Tabulator Column Options
     
     status: (cell) => {
         const { _id, status } = cell.getRow().getData();
-        return `<span class="${status ? 'text-success' : 'text-danger'}">
-        ${status ? 'Publish' : ' Draft'}
+        const isPublished = status === "true"; 
+        return `<span class="${isPublished ? 'text-success' : 'text-danger'}">
+        ${isPublished ? 'Publish' : ' Draft'}
         </span>`;
         
     },

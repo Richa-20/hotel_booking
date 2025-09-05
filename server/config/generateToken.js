@@ -1,18 +1,11 @@
 import jwt from "jsonwebtoken";
 import config from './config.js'
 
-// export const generateToken = (id) => {
-//     return jsonwebtoken.sign({ id }, process.env.JWT_SECRET, {
-//         expiresIn: "30d",
-//     });
-// };
-
-
 export const setUser = (user) => {
-    return jwt.sign(user, config.private_key)
+    return jwt.sign(user, config.JWT_SECRET)
 }
 
 export const getUser = (token) => {
     if (!token) { return null }
-    return jwt.verify(token, config.private_key)
+    return jwt.verify(token, config.JWT_SECRET)
 }

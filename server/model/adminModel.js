@@ -18,17 +18,17 @@ const AdminSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Please provide a password'],
         minlength: 6,
-        select: false
+        // select: false
     },
     role: {
         type: String,
-        enum: ['admin', 'hotel-owner'],
-        default: 'admin'
+        enum: ['admin', 'user'],
+        default: 'user'
     }
 });
 
 
-//bcrypt password
+// Hash Password Before Save
 AdminSchema.pre('save', async function(next) {
   if (!this.isModified('password')) return next();
   try {
